@@ -31,10 +31,12 @@ module.exports = (sequelize, DataTypes) => {
     });
 
     Komik.associate = (models) => {
+        // komik dimiliki oleh satu penulis
         Komik.belongsTo(models.Penulis, {
             foreignKey: 'penulis_id',
             as: 'penulis'
         });
+        // komik bisa punya banyak genre (many-to-many)
         Komik.belongsToMany(models.Genre, {
             through: 'KomikGenre',
             foreignKey: 'komik_id',
