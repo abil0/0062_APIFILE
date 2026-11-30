@@ -77,8 +77,24 @@ async function getById(req, res) {
                 id : genre_ids
             }
         });
-        
+        await komik.setgenre(genres);
     }
+    const result = await komik.findByPk(komik.id,{
+        include: [
+            {
+                model: penulis,
+                as:"penulis"
+            },
+            {
+                model:Genre,
+                as:"genre",
+                through:{
+                    attributes[]
+                }
+            }
+
+        ]
+    })
 
 }
 
