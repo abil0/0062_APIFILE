@@ -19,6 +19,7 @@ module.exports = (sequelize, DataTypes) => {
     });
 
     Genre.associate = (models) => {
+        // genre bisa dimiliki banyak komik (many-to-many)
         Genre.belongsToMany(models.Komik, {
             through: 'KomikGenre',
             foreignKey: 'genre_id',
