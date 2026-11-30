@@ -10,4 +10,11 @@ modules.exports = (sequelize, DataTypes) => {
             allowNull: false,
             autoIncrement: true
         },
-        
+        deskripsi: {
+            type: DataTypes.TEXT,
+            allowNull: true
+        }
+    }, {
+        tableName: "genre",
+        timestamps: true
+    });
