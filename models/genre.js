@@ -1,4 +1,4 @@
-modules.exports = (sequelize, DataTypes) => {
+module.exports = (sequelize, DataTypes) => {
     const Genre = sequelize.define('Genre', {
         id: {
             type: DataTypes.INTEGER,
@@ -7,8 +7,7 @@ modules.exports = (sequelize, DataTypes) => {
         },
         nama: {
             type: DataTypes.STRING,
-            allowNull: false,
-            autoIncrement: true
+            allowNull: false
         },
         deskripsi: {
             type: DataTypes.TEXT,
@@ -18,16 +17,15 @@ modules.exports = (sequelize, DataTypes) => {
         tableName: "genre",
         timestamps: true
     });
-    
-    Genre.associate = (models) => {
 
-        genre.belongsToMany(models.Komik, {
+    Genre.associate = (models) => {
+        Genre.belongsToMany(models.Komik, {
             through: 'KomikGenre',
             foreignKey: 'genre_id',
             otherKey: 'komik_id',
             as: 'komiks'
         });
     };
-    
+
     return Genre;
 };
