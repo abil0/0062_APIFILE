@@ -31,33 +31,36 @@ async function getAll(req, res) {
 
 async function getById(req, res) {
     try {
-        const {
-            judul,
-            sinopsis,
-            tahun_terbit,
-            penulis_id,
-            genre_id
-        } = req.body;
+        const { id } = req.params;
 
-        const penulisData = await penulis.findByPk(penulis_id);
-        if (!penulisData) {
+        const komikData = await komik.findByPk(id, {
+            include: [
+                {
+                    model: penulis,
+                    as: "penulis",
+                    attributes: ["id", "nama", "email"]
+                },
+                {
+                    model: genre,
+                    as: "genres",
+                    through: {
+                        attributes: []
+                    }
+                }
+            ]
+        });
+
+        if (!komikData) {
             return res.status(404).json({
-                message: "penulis tidak ditemukan."
+                message: "Komik tidak ditemukan."
             });
         }
 
-        return res.status(200).json({
-            judul,
-            sinopsis,
-            tahun_terbit,
-            penulis_id,
-            genre_id
-        });
+        return res.status(200).json(komikData);
     } catch (error) {
-        return res.status(500).json({
-             message: error.message 
-            });
+        return res.status(500).json({ message: error.message });
     }
+}
 
 async function create(req, res) {
     try {
@@ -72,7 +75,7 @@ async function create(req, res) {
         const penulisData = await penulis.findByPk(penulis_id);
         if (!penulisData) {
             return res.status(404).json({
-                message: "penulis tidak ditemukan."
+                message: "Penulis tidak ditemukan."
             });
         }
 
@@ -121,57 +124,73 @@ async function create(req, res) {
         return res.status(500).json({
             message: error.message
         });
-    }
+    }   
 }
 
-
 async function update(req, res) {
-    try{
-        const {id} = req.params;
+    try {
+        const { id } = req.params;
 
         const {
             judul,
             sinopsis,
             tahun_terbit,
             penulis_id,
-            genre_ids,
+            genre_ids
         } = req.body;
 
-        const komik = await komik.findByPk(id);
+        const komikData = await komik.findByPk(id);
 
-        if(!komik){
+        if (!komikData) {
             return res.status(404).json({
-                message :"komik tidak ditemukan"
+                message: "Komik tidak ditemukan."
             });
         }
-        await komik.update({
+
+        await komikData.update({
             judul,
             sinopsis,
             tahun_terbit,
             penulis_id
         });
 
-        if (genre_ids)({
-            const genres = await Genre.findAll({
+        if (genre_ids && genre_ids.length > 0) {
+            const genres = await genre.findAll({
                 where: {
-                    id:genre_ids
+                    id: genre_ids
                 }
-            })
-        });
-        await komik.setGenre(genres)
-    }
-    const result = await komik.findByPk(id,{
-        include : [{
-            model: Penulis,
-            as: "penulis"
-        },
-    {
-        model: Genre,
-        as:"genre",
-        through:{
-            attributes:[]
+            });
+            await komikData.setGenres(genres);
         }
+
+        const result = await komik.findByPk(id, {
+            include: [
+                {
+                    model: penulis,
+                    as: "penulis"
+                },
+                {
+                    model: genre,
+                    as: "genres",
+                    through: {
+                        attributes: []
+                    }
+                }
+            ]
+        });
+
+        return res.status(200).json({
+            message: "Komik berhasil diupdate.",
+            data: result
+        });
+    } catch (error) {
+        return res.status(500).json({
+            message: error.message
+        });
     }
-]
-    });
 }
+
+module.exports = { getAll, getById, create, update };
+
+
+module.exports = { getAll, getById, create, update };
