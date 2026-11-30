@@ -34,4 +34,12 @@ module.exports = (sequelize, DataTypes) => {
             foreignKey: 'penulis_id',
             as: 'penulis'
         });
-    komik.
+    komik.belongsToMany(models.Genre, {
+        through: 'KomikGenre',
+        foreignKey: 'komik_id',
+        otherKey: 'genre_id',
+        as: 'genres'
+    });
+  };
+  return Komik;
+};
