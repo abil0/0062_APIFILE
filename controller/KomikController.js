@@ -106,3 +106,26 @@ async function getById(req, res) {
 }
 
 
+async function update(req, res) {
+    try{
+        const {id} = req.params;
+
+        const {
+            judul,
+            sinopsis,
+            tahun_terbit,
+            penulis_id,
+            genre_ids,
+        } = req.body;
+
+        const komik = await komik.findByPk(id);
+
+        if(!komik){
+            return res.status(404).json({
+                message :"komik tidak ditemukan"
+            });
+        }
+
+        
+    }
+}
