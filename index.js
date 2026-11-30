@@ -1,25 +1,19 @@
 const express = require('express');
-const db = require('./models');
-
-const komikController = require('./controller/KomikController');
+const connectDatabase = require('./config/db');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = 3000;
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Routes Komik
-app.get('/komik', komikController.getAll);         // GET semua komik
-app.get('/komik/:id', komikController.getById);    // GET komik by ID
-app.post('/komik', komikController.create);         // POST tambah komik
-app.put('/komik/:id', komikController.update);      // PUT update komik
+app.use('/api', require('./routes/api'));
 
-db.sequelize.sync({ alter: false }).then(() => {
+async function startServer() {
+    await connectDatabase();
     app.listen(PORT, () => {
-        console.log(`Server berjalan di port ${PORT}`);
-        console.log(`API tersedia di http://localhost:${PORT}/komik`);
+        console.log(`Server running at http://localhost:${PORT}`);
     });
-}).catch((err) => {
-    console.error('Gagal koneksi ke database:', err);
-});
+}
+
+startServer();
