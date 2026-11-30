@@ -10,10 +10,10 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Routes Komik
-app.get('/komik', komikController.getAll);
-app.get('/komik/:id', komikController.getById);
-app.post('/komik', komikController.create);
-app.put('/komik/:id', komikController.update);
+app.get('/komik', komikController.getAll);         // GET semua komik
+app.get('/komik/:id', komikController.getById);    // GET komik by ID
+app.post('/komik', komikController.create);         // POST tambah komik
+app.put('/komik/:id', komikController.update);      // PUT update komik
 
 db.sequelize.sync({ alter: false }).then(() => {
     app.listen(PORT, () => {
