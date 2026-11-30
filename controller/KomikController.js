@@ -92,10 +92,17 @@ async function getById(req, res) {
                     attributes[]
                 }
             }
+         ]
+    });
 
-        ]
-    })
-
+    return res.status(201).json({
+        message: "Komik berhasil ditambahkan.",
+        data:result
+    });
+} catch (eror) {
+    return res.status(500).json({
+        message: eror.message
+    });
 }
 
 
