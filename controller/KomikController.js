@@ -17,10 +17,36 @@ async function getAll(req, res) {
                     model: genre,
                     as: "genres",
                     through: { 
-                        attributes: [] }
+                        attributes: [] 
                 }
             }
         ]
     }};
 
-    
+    return res.status(200).json(komik);
+
+} cacth (error) {
+    return res.status(500).json({ message: eror.message 
+    });
+}
+}
+
+async function getById(req, res) {
+    try {
+        const{
+            judul,
+            sinopsis,
+            tahun_terbit,
+            penulis_id,
+            genre_id
+        } = req.body;
+
+        const penulis = await
+    penulis.findByPk(penulis_id);
+    if(!penulis){
+        return res.status(404).json({
+            message: "penulis tidak ditemukan."
+        });
+    }
+
+
