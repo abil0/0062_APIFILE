@@ -64,6 +64,7 @@ async function getById(req, res) {
 }
 
 async function create(req, res) {
+    // Membuat komik baru dengan data dari req.body dan file gambar dari multer
     try {
         const {
             judul,
