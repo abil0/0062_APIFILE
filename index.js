@@ -18,6 +18,7 @@ app.put('/komik/:id', komikController.update);      // PUT update komik
 db.sequelize.sync({ alter: false }).then(() => {
     app.listen(PORT, () => {
         console.log(`Server berjalan di port ${PORT}`);
+        console.log(`API tersedia di http://localhost:${PORT}/komik`);
     });
 }).catch((err) => {
     console.error('Gagal koneksi ke database:', err);
