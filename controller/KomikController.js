@@ -1,4 +1,4 @@
-const db_require('../models');
+const db = require('../models');
 
 const komik = db.Komik;
 const penulis = db.Penulis;
@@ -6,7 +6,7 @@ const genre = db.Genre;
 
 async function getAll(req, res) {
     try {
-        const komik = await komik.findAll({
+        const komikList = await komik.findAll({
             include: [
                 {
                     model: penulis,
@@ -16,24 +16,22 @@ async function getAll(req, res) {
                 {
                     model: genre,
                     as: "genres",
-                    through: { 
-                        attributes: [] 
+                    through: {
+                        attributes: []
+                    }
                 }
-            }
-        ]
-    }};
+            ]
+        });
 
-    return res.status(200).json(komik);
-
-} cacth (error) {
-    return res.status(500).json({ message: eror.message 
-    });
-}
+        return res.status(200).json(komikList);
+    } catch (error) {
+        return res.status(500).json({ message: error.message });
+    }
 }
 
 async function getById(req, res) {
     try {
-        const{
+        const {
             judul,
             sinopsis,
             tahun_terbit,
@@ -41,12 +39,47 @@ async function getById(req, res) {
             genre_id
         } = req.body;
 
-        const penulis = await
-    penulis.findByPk(penulis_id);
-    if(!penulis){
-        return res.status(404).json({
-            message: "penulis tidak ditemukan."
+        const penulisData = await penulis.findByPk(penulis_id);
+        if (!penulisData) {
+            return res.status(404).json({
+                message: "penulis tidak ditemukan."
+            });
+        }
+
+        return res.status(200).json({
+            judul,
+            sinopsis,
+            tahun_terbit,
+            penulis_id,
+            genre_id
         });
+    } catch (error) {
+        return res.status(500).json({
+             message: error.message 
+            });
     }
+
+    const gambar = req.file
+    ? req.file.filename
+    : null;
+
+    const komik = await komik.create({
+        judul,
+        sinopsis,
+        tahun_terbit,
+        gambar,
+        penulis_id
+    });
+
+    if (genre_ids && genre_ids.length > 0) {
+        const genres - await genre.findAll({
+            where:{
+                id : genre_ids
+            }
+        });
+        
+    }
+
+}
 
 
