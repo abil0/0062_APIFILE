@@ -5,6 +5,7 @@ const penulis = db.Penulis;
 const genre = db.Genre;
 
 async function getAll(req, res) {
+    // Mengambil semua data komik beserta penulis dan genre
     try {
         const komikList = await komik.findAll({
             include: [
