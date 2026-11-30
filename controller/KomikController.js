@@ -59,50 +59,69 @@ async function getById(req, res) {
             });
     }
 
-    const gambar = req.file
-    ? req.file.filename
-    : null;
+async function create(req, res) {
+    try {
+        const {
+            judul,
+            sinopsis,
+            tahun_terbit,
+            penulis_id,
+            genre_ids
+        } = req.body;
 
-    const komik = await komik.create({
-        judul,
-        sinopsis,
-        tahun_terbit,
-        gambar,
-        penulis_id
-    });
+        const penulisData = await penulis.findByPk(penulis_id);
+        if (!penulisData) {
+            return res.status(404).json({
+                message: "penulis tidak ditemukan."
+            });
+        }
 
-    if (genre_ids && genre_ids.length > 0) {
-        const genres - await genre.findAll({
-            where:{
-                id : genre_ids
-            }
+        const gambar = req.file
+            ? req.file.filename
+            : null;
+
+        const komikData = await komik.create({
+            judul,
+            sinopsis,
+            tahun_terbit,
+            gambar,
+            penulis_id
         });
-        await komik.setgenre(genres);
-    }
-    const result = await komik.findByPk(komik.id,{
-        include: [
-            {
-                model: penulis,
-                as:"penulis"
-            },
-            {
-                model:Genre,
-                as:"genre",
-                through:{
-                    attributes[]
-                }
-            }
-         ]
-    });
 
-    return res.status(201).json({
-        message: "Komik berhasil ditambahkan.",
-        data:result
-    });
-} catch (eror) {
-    return res.status(500).json({
-        message: eror.message
-    });
+        if (genre_ids && genre_ids.length > 0) {
+            const genres = await genre.findAll({
+                where: {
+                    id: genre_ids
+                }
+            });
+            await komikData.setGenres(genres);
+        }
+
+        const result = await komik.findByPk(komikData.id, {
+            include: [
+                {
+                    model: penulis,
+                    as: "penulis"
+                },
+                {
+                    model: genre,
+                    as: "genres",
+                    through: {
+                        attributes: []
+                    }
+                }
+            ]
+        });
+
+        return res.status(201).json({
+            message: "Komik berhasil ditambahkan.",
+            data: result
+        });
+    } catch (error) {
+        return res.status(500).json({
+            message: error.message
+        });
+    }
 }
 
 
@@ -125,7 +144,20 @@ async function update(req, res) {
                 message :"komik tidak ditemukan"
             });
         }
+        await komik.update({
+            judul,
+            sinopsis,
+            tahun_terbit,
+            penulis_id
+        });
 
-        
+        if (genre_ids)({
+            const genres = await Genre.findAll({
+                where: {
+                    id:genre_ids
+                }
+            })
+        })
+
     }
 }
