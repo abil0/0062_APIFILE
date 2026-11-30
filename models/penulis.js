@@ -22,4 +22,12 @@ module.exports = (sequelize, DataTypes) => {
     tableName: "penulis",
     timestamps: true
   });
-}
+
+    Penulis.associate = (models) => {   
+        penulis.hasMany(models.Komik, {
+            foreignKey: 'penulis_id',
+            as: 'komiks'
+        });
+    };
+  return Penulis;
+};
