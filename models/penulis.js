@@ -24,6 +24,7 @@ module.exports = (sequelize, DataTypes) => {
     });
 
     Penulis.associate = (models) => {
+        // satu penulis bisa punya banyak komik
         Penulis.hasMany(models.Komik, {
             foreignKey: 'penulis_id',
             as: 'komiks'
