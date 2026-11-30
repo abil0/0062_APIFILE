@@ -129,6 +129,7 @@ async function create(req, res) {
 }
 
 async function update(req, res) {
+    // Update data komik berdasarkan id, termasuk genre
     try {
         const { id } = req.params;
 
